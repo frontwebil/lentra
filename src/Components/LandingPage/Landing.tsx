@@ -10,6 +10,7 @@ import { Consultation } from "@/Components/LandingPage/Consultation/Consultation
 import { Footer } from "@/Components/LandingPage/Footer/Footer";
 import type { Dictionary } from "@/dictionaries/uk";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import "./landing.css";
 
 type Props = {
   dict: Dictionary;
@@ -50,21 +51,22 @@ export function Landing({ dict, locale, description }: Props) {
   ];
 
   return (
-    <div>
+    <div className="landing">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Header dict={dict.header} locale={locale} />
-      <Hero dict={dict.hero} />
-      <ProductTour dict={dict.productTour} />
-      {/* <InOnePlace dict={dict.inOnePlace} /> */}
-      <HowItWorks dict={dict.howItWorks} />
-      <Possibility dict={dict.possibility} />
-      <OneApiForAll dict={dict.oneApiForAll} />
-      <ForAnyBusiness dict={dict.forAnyBusiness} />
-      <Faq dict={dict.faq} />
-      <Consultation dict={dict.consultation} />
+      <main>
+        <Hero dict={dict.hero} flow={dict.leadFlow} />
+        <ProductTour dict={dict.productTour} flow={dict.leadFlow} />
+        <Possibility dict={dict.possibility} />
+        <ForAnyBusiness dict={dict.forAnyBusiness} />
+        <HowItWorks dict={dict.howItWorks} />
+        <OneApiForAll dict={dict.oneApiForAll} />
+        <Faq dict={dict.faq} />
+        <Consultation dict={dict.consultation} />
+      </main>
       <Footer dict={dict.footer} locale={locale} />
     </div>
   );

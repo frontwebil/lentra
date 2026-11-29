@@ -1,71 +1,54 @@
-.consultation {
-  padding: 70px 0;
-}
-
 .consultation-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: start;
-
-  background: #fbfbff;
-  border: 1px solid #ebedf4;
-  border-radius: 20px;
-  padding: 44px 48px;
-}
-
-.consultation-title {
-  font-size: 26px;
-  font-weight: 700;
-  color: #0f1730;
-  line-height: 130%;
-  margin-bottom: 12px;
-}
-
-.consultation-subtitle {
-  font-size: 15px;
-  line-height: 155%;
-  color: #6b7080;
 }
 
 .consultation-benefits {
-  margin-top: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
 }
 
 .consultation-benefits li {
   display: flex;
   align-items: center;
-  gap: 10px;
-
-  font-size: 14px;
-  color: #31374a;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--l-ink);
 }
 
 .consultation-benefits svg {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
+  padding: 5px;
   flex-shrink: 0;
-  color: #5b55f7;
+  border-radius: 50%;
+  background: var(--l-accent-soft);
+  color: var(--l-accent);
 }
 
-/* Form */
-
+/* the form sits on the same ground as the product fragments */
 .consultation-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--l-line);
+  border-radius: 24px;
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(91, 85, 247, 0.08), transparent 70%),
+    #fff;
+  box-shadow: 0 24px 60px -36px rgba(15, 23, 48, 0.35);
 }
 
 .consultation-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -76,27 +59,26 @@
 }
 
 .consultation-field label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: #31374a;
+  color: var(--l-ink);
 }
 
 .consultation-field input,
 .consultation-field textarea {
-  font-family: inherit;
-  font-size: 15px;
-  color: #0f1730;
-
-  background: #ffffff;
-  border: 1px solid #e4e7f0;
-  border-radius: 10px;
+  width: 100%;
+  min-height: 48px;
   padding: 12px 14px;
-
+  border: 1px solid #e1e3ec;
+  border-radius: 12px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--l-ink);
+  resize: vertical;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
-  resize: vertical;
-  width: 100%;
 }
 
 .consultation-field input::placeholder,
@@ -107,8 +89,8 @@
 .consultation-field input:focus,
 .consultation-field textarea:focus {
   outline: none;
-  border-color: #5b55f7;
-  box-shadow: 0 0 0 3px rgba(91, 85, 247, 0.12);
+  border-color: var(--l-accent);
+  box-shadow: 0 0 0 3px rgba(91, 85, 247, 0.14);
 }
 
 .consultation-field input.has-error,
@@ -117,8 +99,8 @@
 }
 
 .consultation-error {
-  font-size: 12px;
-  color: #e2556b;
+  font-size: 13px;
+  color: #c8324a;
 }
 
 .consultation-submit-row {
@@ -129,30 +111,19 @@
   margin-top: 4px;
 }
 
-.consultation-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 24px;
-  border: none;
-}
-
-.consultation-button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
 .consultation-note {
-  font-size: 12px;
-  line-height: 135%;
-  color: #8990a5;
-  max-width: 260px;
+  margin: 0;
+  max-width: 280px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5d6478;
 }
 
 .consultation-status {
-  font-size: 14px;
-  border-radius: 10px;
+  margin: 0;
   padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14.5px;
 }
 
 .consultation-status.success {
@@ -165,32 +136,18 @@
   background: rgba(226, 85, 107, 0.1);
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1023px) {
   .consultation-inner {
     grid-template-columns: 1fr;
-    padding: 32px 24px;
-    gap: 28px;
   }
 }
 
 @media (max-width: 560px) {
-  .consultation-button{
-    max-width: 100%;
-    width: 100%;
-    justify-content: center;
-  }
-  .consultation-title{
-    text-align: center;
-  }
-  .consultation {
-    padding: 50px 0;
-  }
-
   .consultation-form {
     grid-template-columns: 1fr;
   }
 
   .consultation-note {
-    max-width: 100%;
+    max-width: none;
   }
 }

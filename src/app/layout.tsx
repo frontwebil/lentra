@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Dela_Gothic_One, Unbounded, Montserrat } from "next/font/google";
+import { Dela_Gothic_One, Unbounded, Montserrat, Onest } from "next/font/google";
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -18,6 +18,11 @@ const delaGothic = Dela_Gothic_One({
 
 const unbounded = Unbounded({
   variable: "--font-unbounded",
+  subsets: ["latin", "cyrillic"],
+});
+
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin", "cyrillic"],
 });
 
@@ -74,7 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="uk"
-      className={`${delaGothic.variable} ${unbounded.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${delaGothic.variable} ${unbounded.variable} ${montserrat.variable} ${onest.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <StoreProvider>{children}</StoreProvider>

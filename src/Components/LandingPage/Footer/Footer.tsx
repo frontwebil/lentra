@@ -1,8 +1,8 @@
-"use client";
-
 import Link from "next/link";
-import { LuMail, LuSend } from "react-icons/lu";
+import { LuMail } from "react-icons/lu";
+import { FaTelegramPlane } from "react-icons/fa";
 import type { Dictionary } from "@/dictionaries/uk";
+import { TELEGRAM_URL } from "@/lib/site";
 import "./style.css";
 
 type Props = {
@@ -20,20 +20,25 @@ export function Footer({ dict, locale }: Props) {
         <div className="footer-top">
           <div className="footer-brand">
             <Link href={homeHref} className="footer-logo">
+              <span className="footer-logo-mark" aria-hidden="true">
+                L
+              </span>
               Lentra
             </Link>
             <p className="footer-brand-text">{dict.brandText}</p>
             <div className="footer-contacts">
               <a href="mailto:lentra.crm@gmail.com" className="footer-contact">
-                <LuMail /> lentra.crm@gmail.com
+                <LuMail aria-hidden="true" /> lentra.crm@gmail.com
               </a>
               <a
-                href="https://t.me/iLyhaha1"
+                href={TELEGRAM_URL}
                 className="footer-contact"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <LuSend />
+                <span className="footer-tg" aria-hidden="true">
+                  <FaTelegramPlane />
+                </span>
                 Telegram
               </a>
             </div>

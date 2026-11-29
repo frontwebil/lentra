@@ -12,3 +12,5 @@ export const SITE_TITLE_EN = "Lentra - CRM for website leads";
 
 export const SITE_DESCRIPTION_EN =
   "Lentra is a CRM for leads: collect inquiries from your websites through an API and manage clients, statuses, and notes in one place. Setup takes just a few minutes.";
+
+export const TELEGRAM_URL = "https://t.me/iLyhaha1";

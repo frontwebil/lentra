@@ -85,12 +85,19 @@ export function Consultation({ dict }: Props) {
   };
 
   return (
-    <section className="consultation" id="consultation">
+    <section
+      className="l-section consultation"
+      id="consultation"
+      aria-labelledby="consultation-title"
+    >
       <div className="container">
         <div className="consultation-inner">
           <div className="consultation-text">
-            <h2 className="consultation-title">{dict.title}</h2>
-            <p className="consultation-subtitle">{dict.subtitle}</p>
+            <span className="l-eyebrow">{dict.eyebrow}</span>
+            <h2 className="l-h2" id="consultation-title">
+              {dict.title}
+            </h2>
+            <p className="l-lead">{dict.subtitle}</p>
 
             <ul className="consultation-benefits">
               {dict.benefits.map((benefit) => (
@@ -184,7 +191,7 @@ export function Consultation({ dict }: Props) {
             <div className="consultation-submit-row">
               <button
                 type="submit"
-                className="button-try consultation-button"
+                className="l-btn l-btn--primary consultation-button"
                 disabled={status === "sending"}
               >
                 <span>{status === "sending" ? dict.submitting : dict.submit}</span>

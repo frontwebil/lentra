@@ -669,7 +669,10 @@ export function LeedsPage({
                       );
 
                     return (
-                      <tr key={lead.id}>
+                      <tr
+                        key={lead.id}
+                        className={lead.isNew ? "lead-row-new" : undefined}
+                      >
                         <td className="lead-cell-text">
                           <div
                             style={{

@@ -213,3 +213,16 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+/* New leads (Lead.isNew, cleared on the first status change) */
+tr.lead-row-new > td {
+  background: rgba(91, 85, 247, 0.06);
+}
+
+tr.lead-row-new > td:first-child {
+  box-shadow: inset 3px 0 0 #5b55f7;
+}
+
+tr.lead-row-new:hover > td {
+  background: rgba(91, 85, 247, 0.1);
+}

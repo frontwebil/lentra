@@ -194,7 +194,10 @@ export function AllLeads({
                 );
                 const { name, phone, email, other } = row.summary;
                 return (
-                  <tr key={row.id}>
+                  <tr
+                    key={row.id}
+                    className={row.isNew ? "lead-row-new" : undefined}
+                  >
                     <td>
                       <span
                         className={`status-badge ${status.colorId}`}

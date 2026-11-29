@@ -28,6 +28,9 @@ export function Header({ dict, locale }: Props) {
     <header>
       <div className="container">
         <Link href={homeHref} className="header-logo">
+          <span className="header-logo-mark" aria-hidden="true">
+            L
+          </span>
           Lentra
         </Link>
         <nav className={`header-nav${menuOpen ? " open" : ""}`}>
@@ -49,7 +52,7 @@ export function Header({ dict, locale }: Props) {
             >
               UA
             </Link>
-            <span className="lang-switcher-divider">/</span>
+            <span className="lang-switcher-divider" aria-hidden="true">/</span>
             <Link
               href="/en"
               className={locale === "en" ? "active" : ""}
@@ -59,8 +62,12 @@ export function Header({ dict, locale }: Props) {
             </Link>
           </div>
           <div className="header-nav-mobile-buttons">
-            <button className="header-button login">{dict.login}</button>
-            <button className="header-button register">{dict.register}</button>
+            <Link href="/login" className="header-button login" onClick={closeMenu}>
+              {dict.login}
+            </Link>
+            <Link href="/register" className="header-button register" onClick={closeMenu}>
+              {dict.register}
+            </Link>
           </div>
         </nav>
         <div className="header-buttons">
@@ -68,7 +75,7 @@ export function Header({ dict, locale }: Props) {
             <Link href="/" className={locale === "uk" ? "active" : ""}>
               UA
             </Link>
-            <span className="lang-switcher-divider">/</span>
+            <span className="lang-switcher-divider" aria-hidden="true">/</span>
             <Link href="/en" className={locale === "en" ? "active" : ""}>
               EN
             </Link>

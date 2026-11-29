@@ -24,6 +24,7 @@ import { formatPrice } from "@/lib/format-price";
 import { normalizeLeadStatus } from "../LeedsPage/LeedsPage";
 import { EditLeadModal } from "./EditLeadModal/EditLeadModal";
 import { ClientDiscountBadge } from "../LeadSearch/LeadSearchInput";
+import { StatusQuickChange } from "./StatusQuickChange/StatusQuickChange";
 
 export type LeadSchemaField = {
   key: string;
@@ -570,6 +571,20 @@ export function LeadPage({ lead, website, client: initialClient = null }: Props)
               </span>
             );
           })()}
+          <StatusQuickChange
+            leadId={lead.id}
+            xSiteId={website.xSiteId}
+            statuses={website.statuses}
+            current={{
+              text: status.key === "NEW" ? "New" : status.text,
+              colorId: status.colorId,
+            }}
+            language={language}
+            onChanged={(data) => {
+              setCurrentStatus(data.status as Lead["status"]);
+              setLogs(parseLogs(data.logs));
+            }}
+          />
           <div className="lead-badge-id">ID: {lead.id}</div>
         </div>
       </div>
